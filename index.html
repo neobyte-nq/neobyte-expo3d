@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEOBYTE · Voyage FABRIKQ</title>
+<script>/* NEOBYTE: verificare compatibilitate 3D (ES5, ruleaza si pe browsere vechi). Daca 3D nu merge -> anunt + EXPO 2D */
+(function(){var EXPO='https://expo.neobyte.fr/',gata=false;
+function limba(){var q=(location.search.match(/[?&]lang=(ro|fr|en)/)||[])[1];if(q)return q;var l='';try{l=localStorage.getItem('escape-limba')||''}catch(e){}if(/^(ro|fr|en)$/.test(l))return l;var n=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase(),tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(n.indexOf('ro')===0||tz==='Europe/Bucharest'||tz==='Europe/Chisinau')return 'ro';if(tz==='Europe/Paris'||n.indexOf('fr')===0)return 'fr';return 'en'}
+var T={ro:['Experiența 3D nu poate rula pe acest dispozitiv sau browser.','Te ducem la EXPO (versiunea 2D) în câteva secunde…','Mergi la EXPO acum'],fr:['L’expérience 3D ne peut pas fonctionner sur cet appareil ou ce navigateur.','Nous vous emmenons vers EXPO (version 2D) dans quelques secondes…','Aller à EXPO maintenant'],en:['The 3D experience can’t run on this device or browser.','Taking you to EXPO (2D version) in a few seconds…','Go to EXPO now']};
+function anunta(){if(gata)return;gata=true;var t=T[limba()]||T.en;var d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#05070d;color:#e8f6ff;display:table;width:100%;height:100%;font-family:system-ui,Arial,sans-serif;text-align:center';d.innerHTML='<div style="display:table-cell;vertical-align:middle;padding:24px"><div style="font-size:44px">🐝</div><p style="font-size:20px;color:#ffd56a;margin:14px 0">'+t[0]+'</p><p style="font-size:16px;margin:0 0 20px">'+t[1]+'</p><a href="'+EXPO+'" style="display:inline-block;padding:12px 22px;border:1px solid #ffd56a;border-radius:14px;color:#ffd56a;text-decoration:none;font-weight:bold">'+t[2]+' ↗</a></div>';(document.body||document.documentElement).appendChild(d);setTimeout(function(){location.href=EXPO},6000)}
+function webgl(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}}
+var im=!!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap'));
+if(!im||!webgl()){if(document.body)anunta();else document.addEventListener('DOMContentLoaded',anunta);return}
+window.addEventListener('error',function(e){var f=(e&&e.filename)||'';if(/main\.js|lib\/three|three\.module|\/1-design\/|\/2-miscare\/|\/3-interactie\//.test(f)&&!window.__neobyte3dOK)anunta()},true);
+window.__neobyteCompat=anunta;})();</script>
+<script type="importmap">
+{ "imports": {
+  "three": "./lib/three/build/three.module.min.js",
+  "three/addons/": "./lib/three/examples/jsm/"
+} }
+</script>
+<style>
+:root{--gold:#ffcf5a;--blue:#6fe8ff;--panel:#04182fdd}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#06121f;color:#eefaff;font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.sus{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(14px,3vw,36px);background:linear-gradient(#020b18cc,transparent);pointer-events:none}
+.logo{font-weight:900;letter-spacing:.12em;font-size:clamp(16px,2.2vw,24px);text-shadow:0 2px 12px #000}
+.logo b{color:var(--gold)}.logo small{font-size:.5em;letter-spacing:.2em;margin-left:8px;color:#bfe9ff}
+.dreapta{display:flex;gap:8px;pointer-events:auto}
+.mic{border:1px solid #6ccfff88;border-radius:20px;background:#05254bcc;color:#fff;padding:7px 12px;font:600 11px/1 system-ui;letter-spacing:.08em;text-decoration:none;cursor:pointer}
+.mic:hover,.mic:focus-visible{background:#0c3d6e;outline:2px solid var(--gold)}
+.eticheta{border-color:#ffcf5a88;color:var(--gold);cursor:default}
+.bula{position:fixed;left:clamp(12px,3vw,40px);top:84px;max-width:min(380px,78vw);background:var(--panel);border:1px solid #62e8ff9c;border-radius:18px;padding:14px 18px;box-shadow:0 0 30px #00cfff32;opacity:0;transform:translateY(-6px)}
+.bula strong{color:var(--gold)}
+.bula .intra{display:inline-block;margin-top:8px;border:1px solid #ffda73;border-radius:18px;padding:7px 14px;color:#07182e;background:linear-gradient(#ffeaa6,#ffbd37);font-weight:900;text-decoration:none}
+.bula.apare{animation:apare .45s ease forwards}
+@keyframes apare{to{opacity:1;transform:none}}
+.jos{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;width:min(640px,94vw)}
+.statii{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.statii button{all:unset;display:flex;align-items:center;gap:7px;padding:6px 11px;border-radius:16px;background:#031a33bb;border:1px solid #2f6f9a;font-size:12px;cursor:pointer}
+.statii button:focus-visible{outline:2px solid var(--gold)}
+.statii .punct{width:9px;height:9px;border-radius:50%;background:#2f6f9a}
+.statii button[aria-current="step"]{border-color:var(--blue)}
+.statii button[aria-current="step"] .punct{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.voiaj{border:1px solid #ffda73;border-radius:30px;padding:13px 28px;color:#07182e;background:linear-gradient(#ffeaa6,#ffbd37);font:900 15px/1 system-ui;box-shadow:0 0 25px #ffc44b7d;cursor:pointer}
+.voiaj:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.indiciu{font-size:11px;color:#bfe0f0;text-shadow:0 1px 4px #000}
+.incarcare{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#133e70,#020917 75%);transition:opacity .8s;z-index:5}
+.incarcare p{letter-spacing:.2em;font-size:12px;color:#c3edff}
+body.gata .incarcare{opacity:0;pointer-events:none}
+.fara{display:none;position:fixed;inset:0;place-items:center;text-align:center;padding:20px;background:#06121f;z-index:6}
+body.fara-webgl .fara{display:grid}
+.fara a{color:var(--gold)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.reglaje{position:fixed;right:14px;top:64px;width:min(300px,92vw);max-height:calc(100vh - 80px);overflow:auto;background:#041a31ee;border:1px solid #6ccfff88;border-radius:16px;padding:12px 14px;z-index:4;font-size:12px}
+.reglaje h2{margin:0 0 2px;font-size:14px;color:var(--gold)}.reglaje .nota{margin:0 0 8px;color:#9fc3d6;font-size:11px}
+.reglaje label{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:8px 0}.reglaje label input{grid-column:1/3;width:100%;accent-color:#ffcf5a}
+.reglaje output{color:var(--blue);font-variant-numeric:tabular-nums}
+.reglaje .act{display:flex;gap:8px;margin-top:10px}.reglaje .act button{flex:1;border:1px solid #6ccfff88;border-radius:12px;background:#0c3d6e;color:#fff;padding:8px;font:600 12px system-ui;cursor:pointer}
+.reglaje textarea{width:100%;margin-top:8px;background:#020c18;color:#cfefff;border:1px solid #2b5672;border-radius:8px;font:11px monospace}
+body.in-demo .jos .voiaj{opacity:.5}
+@media(max-width:650px){#regl{display:none}}
+@media(max-width:650px){#calitate{display:none}.dreapta{flex-wrap:wrap;justify-content:flex-end;max-width:72vw}.dreapta .mic{padding:6px 9px}.logo small{display:none}.eticheta{display:none}.bula{top:70px;font-size:13px}.indiciu{display:none}.jos{bottom:14px}}
+@media(prefers-reduced-motion:reduce){.bula.apare{animation:none;opacity:1;transform:none}}
+
+/* Banda NEOBYTE LIVE (comuna cu portalul si expo); elementele de jos stau deasupra ei */
+.neobyte-ticker{position:fixed;bottom:0;left:0;right:0;height:68px;display:flex;background:#071625ef;border-top:1px solid #3d6d83;align-items:center;overflow:hidden;z-index:3;color:#fff;pointer-events:none}
+.neobyte-ticker .live{height:100%;flex-shrink:0;display:flex;align-items:center;background:#a51d2d;padding:0 17px;font-size:19px;font-weight:800;letter-spacing:.08em}
+.neobyte-ticker .track{flex:1;overflow:hidden;white-space:nowrap}
+.neobyte-ticker .moving{display:inline-block;padding-left:100%;white-space:nowrap;animation:neobyte-news-scroll 32s linear infinite;color:#e4f4fb;font-size:24px}
+@keyframes neobyte-news-scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(max-width:650px){.neobyte-ticker{height:52px}.neobyte-ticker .live{padding:0 9px;font-size:12px}.neobyte-ticker .moving{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.neobyte-ticker .moving{animation-duration:90s}}
+.jos{bottom:calc(68px + 14px)!important}@media(max-width:650px){.jos{bottom:calc(52px + 10px)!important}}
+.mic.acasa{border-color:var(--gold);color:var(--gold)}
+@media(max-width:650px){.bula{top:88px}}
+</style>
+</head>
+<body>
+<canvas id="scena" aria-label="Voyage 3D vers la FABRIKQ"></canvas>
+<header class="sus">
+  <div class="logo">🌳 NEO<b>BYTE</b><small data-t="logo_sub"></small></div>
+  <div class="dreapta"><button class="mic" id="demo" type="button"></button><button class="mic" id="sunet" type="button" aria-pressed="false"></button><button class="mic" id="limba" type="button" title="FR · EN · RO"></button><button class="mic" id="calitate" type="button"></button><a class="mic" href="https://expo.neobyte.fr/" data-t="spre_expo"></a><a class="mic acasa" href="https://www.neobyte.fr/" data-t="acasa" title="Retour au portail NEOBYTE">🏠 Accueil</a></div>
+</header>
+<div class="bula" id="bula" aria-live="polite"></div>
+<div class="jos">
+  <nav class="statii" id="statii" aria-label="Étapes du voyage"></nav>
+  <button class="voiaj" id="voiaj" type="button"></button>
+  <div class="indiciu" data-t="indiciu"></div>
+</div>
+<div class="neobyte-ticker" data-t-aria="ticker_aria"><div class="live">● NEOBYTE LIVE</div><div class="track"><div class="moving" data-t="ticker_text"></div></div></div>
+<div class="incarcare"><p>🐝 <span data-t="incarcare">…</span></p></div>
+<div class="fara"><div><p data-t="fara_webgl"></p><p><a href="https://expo.neobyte.fr/" data-t="spre_expo"></a></p></div></div>
+<script type="module" src="main.js?v=r22"></script>
+</body>
+</html>

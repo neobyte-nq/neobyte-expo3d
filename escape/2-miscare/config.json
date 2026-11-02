@@ -1,0 +1,136 @@
+{
+ "_despre": "Stratul 2. Pozitia de start si vederile de aproape (pozitie camera + punct privit) pentru fiecare obiect.",
+ "start": {
+  "pos": [
+   0,
+   1.7,
+   2.6
+  ],
+  "yaw": 0
+ },
+ "vederi": {
+  "biblioteca": {
+   "pos": [
+    -4.3,
+    1.75,
+    -0.6
+   ],
+   "tinta": [
+    -6.6,
+    1.65,
+    -0.6
+   ]
+  },
+  "bilet": {
+   "pos": [
+    -4.9,
+    1.7,
+    2.4
+   ],
+   "tinta": [
+    -6.1,
+    1.0,
+    2.4
+   ]
+  },
+  "cufar": {
+   "pos": [
+    -1.3,
+    2.0,
+    -1.5
+   ],
+   "tinta": [
+    -2.6,
+    0.45,
+    -3.3
+   ]
+  },
+  "ceas": {
+   "pos": [
+    4.0,
+    2.0,
+    3.0
+   ],
+   "tinta": [
+    6.7,
+    2.2,
+    3.0
+   ]
+  },
+  "semineu": {
+   "pos": [
+    3.6,
+    1.7,
+    -2.0
+   ],
+   "tinta": [
+    6.6,
+    1.5,
+    -2.0
+   ]
+  },
+  "tablou1": {
+   "pos": [
+    -3.6,
+    2.0,
+    3.2
+   ],
+   "tinta": [
+    -3.6,
+    2.0,
+    5.9
+   ]
+  },
+  "tablou2": {
+   "pos": [
+    0,
+    2.0,
+    3.2
+   ],
+   "tinta": [
+    0,
+    2.0,
+    5.9
+   ]
+  },
+  "tablou3": {
+   "pos": [
+    3.6,
+    2.0,
+    3.2
+   ],
+   "tinta": [
+    3.6,
+    2.0,
+    5.9
+   ]
+  },
+  "usa": {
+   "pos": [
+    0.75,
+    1.6,
+    -3.4
+   ],
+   "tinta": [
+    0.75,
+    1.45,
+    -5.9
+   ]
+  },
+  "final": {
+   "pos": [
+    0,
+    1.6,
+    -4.6
+   ],
+   "tinta": [
+    0,
+    1.5,
+    -8
+   ]
+  }
+ },
+ "cod": "7465",
+ "timp_secunde": 900,
+ "indiciu_automat_secunde": 50
+}
