@@ -64,7 +64,8 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:grab}
 .tremura .card{animation:tremura .35s}
 @keyframes tremura{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .incarcare{position:fixed;inset:0;display:grid;place-items:center;background:#0d0805;z-index:9;transition:opacity .7s;letter-spacing:.2em;font-size:12px;color:#c3edff}
-body.gata .incarcare{opacity:0;pointer-events:none}
+body.gata .incarcare{opacity:0;pointer-events:none;transition-delay:.7s}
+.incarcare img{display:block;width:min(720px,88vw);height:auto;max-height:32vh;object-fit:contain;filter:drop-shadow(0 0 18px #ffb73544)}
 .fara{display:none}body.fara-webgl .fara{display:grid;position:fixed;inset:0;place-items:center;z-index:10;background:#0d0805}
 @keyframes levitatie{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
 .neobee img,.card img{animation:levitatie 3.2s ease-in-out infinite}
@@ -85,6 +86,7 @@ body.gata .incarcare{opacity:0;pointer-events:none}
 .sus{z-index:6}
 @media(max-width:650px){.sus .dr{flex-wrap:wrap;justify-content:flex-end}}
 </style>
+<link rel="preload" as="image" href="/neobyte-logo.png">
 </head>
 <body>
 <canvas id="scena" aria-label="Salle des machines 3D"></canvas>
@@ -107,7 +109,7 @@ body.gata .incarcare{opacity:0;pointer-events:none}
 <div class="strat" id="final" hidden><div class="card"><img src="../2-miscare/sprite/neobee_front.png" alt=""><h1 data-t="final_titlu"></h1><p id="fin-text"></p><p class="ep" data-t="final_urmator"></p><div class="act"><button class="btn" type="button" onclick="location.reload()" data-t="rejoaca"></button><a class="mic" href="../" data-t="alege_usa"></a></div></div></div>
 
 <div class="neobyte-ticker" data-t-aria="ticker_aria"><div class="live">● NEOBYTE LIVE</div><div class="track"><div class="moving" data-t="ticker_text"></div></div></div>
-<div class="incarcare">🐝 …</div>
+<div class="incarcare"><img src="/neobyte-logo.png" alt="" width="1200" height="400"></div>
 <div class="fara"><p>WebGL indisponible · <a href="../../" style="color:#ffcf5a">Voyage</a></p></div>
 <script type="module" src="main.js?v=s1"></script>
 </body>

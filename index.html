@@ -50,7 +50,8 @@ canvas:active{cursor:grabbing}
 .indiciu{font-size:11px;color:#bfe0f0;text-shadow:0 1px 4px #000}
 .incarcare{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse,#133e70,#020917 75%);transition:opacity .8s;z-index:5}
 .incarcare p{letter-spacing:.2em;font-size:12px;color:#c3edff}
-body.gata .incarcare{opacity:0;pointer-events:none}
+body.gata .incarcare{opacity:0;pointer-events:none;transition-delay:.7s}
+.incarcare img{display:block;width:min(720px,88vw);height:auto;max-height:32vh;object-fit:contain;filter:drop-shadow(0 0 18px #ffb73544)}.incarcare{align-content:center;gap:22px}
 .fara{display:none;position:fixed;inset:0;place-items:center;text-align:center;padding:20px;background:#06121f;z-index:6}
 body.fara-webgl .fara{display:grid}
 .fara a{color:var(--gold)}
@@ -78,6 +79,7 @@ body.in-demo .jos .voiaj{opacity:.5}
 .mic.acasa{border-color:var(--gold);color:var(--gold)}
 @media(max-width:650px){.bula{top:88px}}
 </style>
+<link rel="preload" as="image" href="/neobyte-logo.png">
 </head>
 <body>
 <canvas id="scena" aria-label="Voyage 3D vers la FABRIKQ"></canvas>
@@ -92,7 +94,7 @@ body.in-demo .jos .voiaj{opacity:.5}
   <div class="indiciu" data-t="indiciu"></div>
 </div>
 <div class="neobyte-ticker" data-t-aria="ticker_aria"><div class="live">● NEOBYTE LIVE</div><div class="track"><div class="moving" data-t="ticker_text"></div></div></div>
-<div class="incarcare"><p>🐝 <span data-t="incarcare">…</span></p></div>
+<div class="incarcare"><img src="/neobyte-logo.png" alt="" width="1200" height="400"><p><span data-t="incarcare">…</span></p></div>
 <div class="fara"><div><p data-t="fara_webgl"></p><p><a href="https://expo.neobyte.fr/" data-t="spre_expo"></a></p></div></div>
 <script type="module" src="main.js?v=r22"></script>
 </body>
