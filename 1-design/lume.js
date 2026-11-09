@@ -37,6 +37,31 @@ export function construiesteLumea(THREE, scene, { slab, texte }) {
   const planeta = new THREE.Mesh(new THREE.CircleGeometry(42, 64), new THREE.MeshBasicMaterial({ map: texturaPlaneta(THREE), transparent: true, opacity: 0.8, fog: false, depthWrite: false }));
   planeta.position.set(-190, 150, -430); planeta.lookAt(0, 0, 0); scene.add(planeta);
 
+  // Atmosfera bioluminescenta: roiuri de lumini organice (geometrie 3D reala).
+  // Fara personaje noi si fara resurse externe.
+  const fireflyCount = N(280, 85);
+  const fireflyPos = new Float32Array(fireflyCount * 3);
+  const fireflyOrigin = new Float32Array(fireflyCount * 3);
+  const fireflyPhase = new Float32Array(fireflyCount);
+  for (let i = 0; i < fireflyCount; i++) {
+    const zone = i % 3, a = rnd() * Math.PI * 2, radius = (zone === 2 ? 15 : 6) + rnd() * (zone === 2 ? 25 : 16);
+    const x = Math.cos(a) * radius, y = (zone === 2 ? 7 : 2) + rnd() * 16, z = (zone === 1 ? -70 : 0) + Math.sin(a) * radius;
+    fireflyOrigin.set([x,y,z], i*3); fireflyPos.set([x,y,z], i*3); fireflyPhase[i] = rnd() * 6.283;
+  }
+  const fireflyGeometry = new THREE.BufferGeometry();
+  fireflyGeometry.setAttribute('position', new THREE.BufferAttribute(fireflyPos, 3));
+  const fireflies = new THREE.Points(fireflyGeometry, new THREE.PointsMaterial({ color:0x8fffe7, size:0.45, transparent:true, opacity:0.8, blending:THREE.AdditiveBlending, depthWrite:false, sizeAttenuation:true }));
+  scene.add(fireflies);
+  actualizari.push((t) => {
+    for(let i=0;i<fireflyCount;i++){
+      const j=i*3, phase=fireflyPhase[i];
+      fireflyPos[j]=fireflyOrigin[j]+Math.sin(t*0.37+phase)*0.7;
+      fireflyPos[j+1]=fireflyOrigin[j+1]+Math.sin(t*0.75+phase)*0.9;
+      fireflyPos[j+2]=fireflyOrigin[j+2]+Math.cos(t*0.43+phase)*0.7;
+    }
+    fireflyGeometry.attributes.position.needsUpdate=true;
+  });
+
   // ---------- lumini ----------
   scene.add(new THREE.HemisphereLight(0x7fd4ff, 0x2a1236, 0.55));
   const luna = new THREE.DirectionalLight(0xffe2b8, 1.1); luna.position.set(-40, 60, 30); scene.add(luna);

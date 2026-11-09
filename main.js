@@ -4,6 +4,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { creeazaPodSpatial } from './1-design/pod_spatial.js';
 import { construiesteLumea } from './1-design/lume.js?v=r19';
 import { creeazaMiscare } from './2-miscare/miscare.js?v=r19';
 import { creeazaSunet } from './3-interactie/sunet.js?v=r21';
@@ -43,6 +44,7 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 1200);
 
 const lume = construiesteLumea(THREE, scene, { slab, texte });
+const podSpatial = creeazaPodSpatial(THREE, scene, {slab});
 const miscare = creeazaMiscare(THREE, { scene, camera, canvas, lume, config });
 
 const composer = new EffectComposer(renderer);
@@ -51,10 +53,21 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.
 composer.addPass(bloom); composer.addPass(new OutputPass());
 
 let calitateMare = !slab;
+// Mod cinematic optional; foloseste exclusiv geometria si sprite-urile originale.
+let cinematic = false;
+const cinemaBtn = document.getElementById('cinema');
+cinemaBtn?.addEventListener('click', () => {
+  cinematic = !cinematic;
+  document.body.classList.toggle('cinematic', cinematic);
+  cinemaBtn.setAttribute('aria-pressed', String(cinematic));
+  cinemaBtn.textContent = cinematic ? '✦ Mode cinéma : ON' : '✦ Mode cinéma';
+  renderer.toneMappingExposure = cinematic ? 1.18 : 0.9;
+  bloom.strength = cinematic && calitateMare ? 0.82 : 0.55;
+});
 function aplicaCalitate(mare) {
   calitateMare = mare;
   renderer.setPixelRatio(Math.min(devicePixelRatio, mare ? 1.75 : 1));
-  bloom.enabled = mare; marime();
+  bloom.enabled = mare; bloom.strength = cinematic && mare ? 0.82 : 0.55; marime();
 }
 const sunet = creeazaSunet('insule');
 const ui = creeazaInteractie({ texte, miscare, lume, laCalitate: aplicaCalitate, sunet });
@@ -78,10 +91,23 @@ canvas.addEventListener('pointerup', e => {
 });
 
 // bucla + scadere automata a calitatii daca merge greu
+// Turul podului: camera poate fi explorata fara a schimba traseul original.
+const bridgeButton=document.getElementById('bridge-tour');
+const bridgePanel=document.getElementById('bridge-panel');
+const bridgeSlider=document.getElementById('bridge-progress');
+let bridgeTour=false;
+bridgeButton?.addEventListener('click',()=>{bridgeTour=!bridgeTour;bridgePanel.hidden=!bridgeTour;bridgeButton.setAttribute('aria-pressed',String(bridgeTour));bridgeButton.textContent=bridgeTour?'↩ Înapoi la Voyage':'✧ Pod către AURORA';});
 const ceas = new THREE.Clock(); let cadre = 0, tFps = 0, primul = true;
 renderer.setAnimationLoop(() => {
   const dt = Math.min(ceas.getDelta(), 0.05), t = ceas.elapsedTime;
-  lume.update(t, dt); miscare.update(t, dt); sunet.zumzet(miscare.viteza);
+  lume.update(t, dt); miscare.update(t, dt); podSpatial.update(t);
+  if(bridgeTour){
+    const u=Number(bridgeSlider.value)/100;
+    const p=podSpatial.curve.getPointAt(u);
+    camera.position.copy(p).add(new THREE.Vector3(0,3.5,8.5));
+    camera.lookAt(u>.75?new THREE.Vector3(52,10,-73):podSpatial.curve.getPointAt(Math.min(1,u+.18)).add(new THREE.Vector3(0,2,0)));
+  }
+  sunet.zumzet(miscare.viteza);
   composer.render();
   if (primul) { primul = false; document.body.classList.add('gata'); }
   cadre++; tFps += dt;
