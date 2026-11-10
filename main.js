@@ -8,6 +8,7 @@ import { creeazaPodSpatial } from './1-design/pod_spatial.js';
 import { construiesteLumea } from './1-design/lume.js?v=r19';
 import { creeazaMiscare } from './2-miscare/miscare.js?v=r19';
 import { creeazaSunet } from './3-interactie/sunet.js?v=r21';
+import { creeazaOchi } from './2-miscare/ochi.js?v=r23';
 import { creeazaInteractie } from './3-interactie/interactie.js?v=r19';
 
 // limba implicita fara geolocalizare externa: romana pentru browser in romana sau fus orar Romania/Moldova,
@@ -69,6 +70,7 @@ function aplicaCalitate(mare) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, mare ? 1.75 : 1));
   bloom.enabled = mare; bloom.strength = cinematic && mare ? 0.82 : 0.55; marime();
 }
+const ochi = creeazaOchi(THREE, { scene, camera, miscare, limba: texte.limba });
 const sunet = creeazaSunet('insule');
 const ui = creeazaInteractie({ texte, miscare, lume, laCalitate: aplicaCalitate, sunet });
 aplicaCalitate(calitateMare); ui.setCalitate(calitateMare);
@@ -100,7 +102,7 @@ bridgeButton?.addEventListener('click',()=>{bridgeTour=!bridgeTour;bridgePanel.h
 const ceas = new THREE.Clock(); let cadre = 0, tFps = 0, primul = true;
 renderer.setAnimationLoop(() => {
   const dt = Math.min(ceas.getDelta(), 0.05), t = ceas.elapsedTime;
-  lume.update(t, dt); miscare.update(t, dt); podSpatial.update(t);
+  lume.update(t, dt); miscare.update(t, dt); ochi.update(); podSpatial.update(t);
   if(bridgeTour){
     const u=Number(bridgeSlider.value)/100;
     const p=podSpatial.curve.getPointAt(u);

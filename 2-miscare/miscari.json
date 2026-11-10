@@ -48,8 +48,8 @@
  ],
  "vitezaMax": 0.085,
  "sprite": {
-  "front": "2-miscare/sprite/neobee_front.png",
-  "fata": "2-miscare/sprite/neobee_fata.png",
+  "front": "2-miscare/sprite/neobee_front_ochi.png",
+  "fata": "2-miscare/sprite/neobee_fata_ochi.png",
   "profil": "2-miscare/sprite/neobee_profil.png",
   "back": "2-miscare/sprite/neobee_back.png",
   "zbor_spate": "2-miscare/sprite/neobee_zbor_spate.png"
